@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Full Stack</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="module">
+        import {
+            Feather,
+            Code,
+            BookOpen,
+            Briefcase,
+            User,
+            Mail
+        } from 'https://cdn.skypack.dev/lucide@latest';
+
+        
+        const icons = { Feather, Code, BookOpen, Briefcase, User, Mail };
+
+        // Render Icons
+        function renderIcons() {
+            document.querySelectorAll('[data-lucide]').forEach((element) => {
+                const iconName = element.getAttribute('data-lucide');
+                const icon = icons[iconName];
+                if (icon) {
+                    element.innerHTML = icon.toSvg({
+                        'width': element.getAttribute('data-size') || '24',
+                        'height': element.getAttribute('data-size') || '24',
+                        'stroke-width': element.getAttribute('data-stroke') || '2',
+                        'class': element.className
+                    });
+                }
+            });
+        }
+        window.onload = renderIcons;
+    </script>
+
+    <!-- Tailwind Style -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Main Color
+                        'primary-dark': '#130A87',
+                        'secondary-dark': '#0D075E',
+                        // Base color
+                        'bg-base': '#08053D', 
+                        'text-light': '#E0E7FF',
+                        // TBD Accent Colors
+                        'accent-dark': '#004D40',
+                        'accent-hover': '#006654',
+
+                        'accent-light': '#00FFFF',
+                        'accent-subtle': '#AAB0DB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        
+        body {
+            background-color: #08053D;
+            color: #E0E7FF;
+        }
+        
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(19, 10, 135, 0.5), 0 4px 6px -2px rgba(19, 10, 135, 0.05);
+        }
+        /* Timeline style */
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: 0.5rem;
+            left: -1rem;
+            width: 1rem;
+            height: 1rem;
+            background-color: #130A87; /* primary-dark */
+            border-radius: 50%;
+            border: 3px solid #E0E7FF;
+        }
+        .timeline-container {
+            border-left: 2px solid #0D075E; /* secondary-dark */
+            padding-left: 2.5rem;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <div class="min-h-screen flex flex-col items-center">
+        
+        <!-- 1. Header -->
+        <header id="header" class="w-full bg-secondary-dark/80 backdrop-blur-md sticky top-0 z-50 shadow-lg">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                
+                <!-- Nav (Desktop) -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#about" class="text-text-light hover:text-accent-light hover-effect">About me</a>
+                    <a href="#history" class="text-text-light hover:text-accent-light hover-effect">Experience</a>
+                    <a href="#certify" class="text-text-light hover:text-accent-light hover-effect">Certify</a>
+                    <a href="#footer" class="text-text-light hover:text-accent-light hover-effect">Contact</a>
+                </div>
+
+                <!-- Contact Btn(Desktop) -->
+                <a href="#footer" class="hidden md:block bg-primary-dark text-text-light px-4 py-2 rounded-lg text-sm font-semibold shadow-md hover:bg-accent-subtle hover-effect">
+                    Hire me
+                </a>
+
+                <!-- Responsive (Icon) -->
+                <button id="menu-button" class="md:hidden text-text-light focus:outline-none">
+                    <div data-lucide="Feather" data-size="28" class="text-primary-dark"></div>
+                </button>
+            </nav>
+
+            <!-- Responsive (Hidden) -->
+            <div id="mobile-menu" class="hidden md:hidden bg-secondary-dark py-2 text-center shadow-lg">
+                <a href="#about" class="block py-2 text-text-light hover:bg-primary-dark/50 hover-effect">About me</a>
+                <a href="#history" class="block py-2 text-text-light hover:bg-primary-dark/50 hover-effect">Experience</a>
+                <a href="#certify" class="block py-2 text-text-light hover:bg-primary-dark/50 hover-effect">Certify</a>
+                <a href="#footer" class="block py-2 text-text-light hover:bg-primary-dark/50 hover-effect">Contact</a>
+                <a href="#footer" class="block py-3 bg-primary-dark text-text-light mt-2 hover:bg-secondary-dark">Contratar</a> <!-- o.O -->
+            </div>
+        </header>
+
+        <!-- Landing -->
+        <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
+
+            <!-- 2. Landing (Hero) -->
+            <section id="landing" class="pt-24 pb-20 md:pt-32 md:pb-28 text-center flex flex-col justify-center items-center min-h-[80vh]">
+                <p class="text-xl font-bold text-accent-light mb-4 animate-pulse">👋 ¡Hi! I´m...</p>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-text-light mb-6 leading-tight">
+                    Kevin Ramirez
+                </h1>
+                <p class="text-2xl sm:text-3xl font-light text-gray-300 max-w-3xl mb-10">
+                    I´m a <span class="text-accent-light font-bold">Full Stack web Developer</span>, creating the best solutions with high quality.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#history" class="bg-primary-dark text-text-light px-8 py-3 rounded-xl font-bold text-lg shadow-2xl hover:bg-secondary-dark hover-effect">
+                        Projects
+                    </a>
+                    <a href="#footer" class="border border-accent-subtle text-accent-subtle px-8 py-3 rounded-xl font-bold text-lg hover:bg-primary-dark/20 hover-effect">
+                        <span data-lucide="Mail" data-size="20" class="inline-block mr-2"></span>
+                        Contact me
+                    </a>
+                </div>
+            </section>
+
+            <!-- Styled space -->
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-primary-dark to-transparent mb-20"></div>
+
+            <!-- 3. About -->
+            <section id="about" class="py-20">
+                <h2 class="text-4xl font-bold text-center text-accent-light mb-12">
+                    <span data-lucide="User" data-size="32" class="inline-block mr-2 align-middle"></span>
+                    About me
+                </h2>
+                
+                <div class="max-w-4xl mx-auto bg-secondary-dark p-8 md:p-12 rounded-2xl shadow-2xl border-2 border-primary-dark/50">
+                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                        Developing software for more than 4years, specialized in creating scalable web applications using modern technologies like React, Node.js, python and NoSQL databases like DynamoDB and Firebase.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        I´m very passionate about continuous learning and always exploring new tools to provide the best solutions to my clients. Clean architecture and maintainable code are my pillars.
+                    </p>
+                    
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                        <div class="p-4 bg-bg-base rounded-lg shadow-inner border border-primary-dark/30">
+                            <p class="text-3xl font-bold text-accent-light">4+</p>
+                            <p class="text-sm text-gray-400">Years of experience</p>
+                        </div>
+                        <div class="p-4 bg-bg-base rounded-lg shadow-inner border border-primary-dark/30">
+                            <p class="text-3xl font-bold text-accent-light">15+</p>
+                            <p class="text-sm text-gray-400">Completed projects</p>
+                        </div>
+                        <div class="p-4 bg-bg-base rounded-lg shadow-inner border border-primary-dark/30">
+                            <p class="text-3xl font-bold text-accent-light">5</p>
+                            <p class="text-sm text-gray-400">Key technologies</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. History -->
+            <section id="history" class="py-20">
+                <h2 class="text-4xl font-bold text-center text-accent-light mb-12">
+                    <span data-lucide="Briefcase" data-size="32" class="inline-block mr-2 align-middle"></span>
+                    History & Projects
+                </h2>
+
+                <!-- Timeline container -->
+                <div class="max-w-4xl mx-auto timeline-container mt-10">
+                    
+                    <!-- Current experience -->
+                    <div class="relative pb-10 timeline-step">
+                        <div class="bg-secondary-dark p-6 rounded-xl shadow-lg hover-effect border border-primary-dark/50">
+                            <p class="text-sm font-light text-gray-400 mb-1">June 2022 - Present</p>
+                            <h3 class="text-2xl font-semibold text-text-light">Developer & Senior Developer</h3>
+                            <p class="text-accent-subtle font-medium mb-3">Genpact</p>
+                            <p class="text-gray-300">Develop efficient and clean code for multiple clients saving over $500M/year.</p>
+                            <p class="text-gray-300">Promoted to Senior Developer on December 2023 improving my soft skills and helping my team to learn technologies that could impact his/her future.</p>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">ReactJS</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Python</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">AWS</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Low Code</span>
+                        </div>
+                    </div>
+
+                    <!-- Experiencia 2 -->
+                    <div class="relative pb-10 timeline-step">
+                        <div class="bg-secondary-dark p-6 rounded-xl shadow-lg hover-effect border border-primary-dark/50">
+                            <p class="text-sm font-light text-gray-400 mb-1">June 2021 - March 2022</p>
+                            <h3 class="text-2xl font-semibold text-text-light">Jr. Full Stack Developer</h3>
+                            <p class="text-accent-subtle font-medium mb-3">Coincaex Startup</p>
+                            <p class="text-gray-300">Implement from scratch all web and DB. Creating the style for desktop and mobile for a stunning PWA. Replicate twice for iOs performance.</p>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Angular</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Ionic</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Firebase</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">DynamoDB</span>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto Personal -->
+                    <div class="relative pb-10 timeline-step">
+                        <div class="bg-secondary-dark p-6 rounded-xl shadow-lg hover-effect border border-primary-dark/50">
+                            <p class="text-sm font-light text-gray-400 mb-1">November 2023</p>
+                            <h3 class="text-2xl font-semibold text-text-light">Personal Project: Grading for GT</h3>
+                            <p class="text-accent-subtle font-medium mb-3"><a href="https://gradingforgt.netlify.app/" target="_blank">Private</a></p>
+                            <p class="text-gray-300">An easy way to send to grade you´r favorite TCG cards with Beckett or PSA from Guatemala, my natal country 🇬🇹.</p> 
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">ReactJS</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Firebase</span>
+                            <span class="inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full bg-primary-dark">Netlify</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5. Certify (Certificaciones) -->
+            <section id="certify" class="py-20">
+                <h2 class="text-4xl font-bold text-center text-accent-light mb-12">
+                    <span data-lucide="BookOpen" data-size="32" class="inline-block mr-2 align-middle"></span>
+                    Certify & Education
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Certificado 1 -->
+                    <div class="bg-secondary-dark p-6 rounded-2xl shadow-xl hover-effect border border-primary-dark/50 flex flex-col items-center text-center">
+                        <div data-lucide="Code" data-size="40" class="text-primary-dark mb-4"></div>
+                        <h3 class="text-xl font-semibold text-text-light mb-2">AWS Certified Developer</h3>
+                        <p class="text-sm text-gray-400">Amazon Web Services</p>
+                        <p class="text-xs text-accent-subtle mt-1">Obtained: November 2023</p>
+                    </div>
+
+                    <!-- Certificado 2 -->
+                    <div class="bg-secondary-dark p-6 rounded-2xl shadow-xl hover-effect border border-primary-dark/50 flex flex-col items-center text-center">
+                        <div data-lucide="Code" data-size="40" class="text-primary-dark mb-4"></div>
+                        <h3 class="text-xl font-semibold text-text-light mb-2">Cryptocurrency Developer</h3>
+                        <p class="text-sm text-gray-400">Udemy</p>
+                        <p class="text-xs text-accent-subtle mt-1">Obtained: August 2023</p>
+                    </div>
+
+                    <!-- Educación -->
+                    <div class="bg-secondary-dark p-6 rounded-2xl shadow-xl hover-effect border border-primary-dark/50 flex flex-col items-center text-center">
+                        <div data-lucide="Code" data-size="40" class="text-primary-dark mb-4"></div>
+                        <h3 class="text-xl font-semibold text-text-light mb-2">Software Engineer</h3>
+                        <p class="text-sm text-gray-400">University Rafael Landivar</p>
+                        <p class="text-xs text-accent-subtle mt-1">2018 - 2023</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 6. Footer -->
+        <footer id="footer" class="w-full bg-secondary-dark border-t border-primary-dark/50 pt-16 pb-8 mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold text-accent-light mb-4">Let´s work together!</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+                    Any project in mine or new challenge to face? Send me a message.
+                </p>
+
+                <!-- Main button -->
+                <a href="mailto:kevin.tec.mat@gmail.com" class="inline-flex items-center bg-primary-dark text-text-light px-10 py-4 rounded-xl font-bold text-xl shadow-2xl hover:bg-secondary-dark hover-effect mb-10">
+                    <span data-lucide="Mail" data-size="24" class="inline-block mr-3"></span>
+                    kevin.tec.mat@gmail.com
+                </a>
+
+                <!-- Social Network -->
+                <div class="flex justify-center space-x-6 mb-10">
+                        <a class="text-text-light hover:text-primary-dark hover-effect" href="https://www.github.com/AlfaRojo" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/github.svg" width="32" height="32" /></a>
+                        <a class="text-text-light hover:text-primary-dark hover-effect" href="https://www.linkedin.com/in/kevin-ramirez-developer" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin.svg" width="32" height="32" /></a>
+                        <a class="text-text-light hover:text-primary-dark hover-effect" href="https://www.stackoverflow.com/users/11047009/alfa-rojo" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/stackoverflow.svg" width="32" height="32" /></a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="text-sm text-gray-500 mt-8">
+                    &copy; 2025 Kevin Ramirez. Keep learning...
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script para el menú móvil -->
+    <script>
+        document.getElementById('menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Ocultar el menú móvil al hacer clic en un enlace
+        document.querySelectorAll('#mobile-menu a').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
